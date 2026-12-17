@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카드 짝 맞추기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px 16px;
+    font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+    background: #0f0e15;
+    color: #f2f1f7;
+  }
+  .bar, .board { width: min(440px, 100%); }
+  .bar { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
+  button { font: inherit; cursor: pointer; }
+  #restart { border: 0; border-radius: 999px; padding: 8px 18px; background: #6a5ae8; color: #fff; }
+
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .card { aspect-ratio: 1; border: 0; background: none; perspective: 600px; }
+  .inner {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    backface-visibility: hidden;
+  }
+  .back { background: #6a5ae8; color: #fff; font-size: 28px; font-weight: 700; }
+  .front { background: #f2f1f7; font-size: clamp(30px, 10vw, 52px); transform: rotateY(180deg); }
+  .card.open .inner { transform: rotateY(180deg); }
+  .card.matched .front { background: #b8f0c8; box-shadow: inset 0 0 0 4px #2fae60; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  #message { min-height: 64px; text-align: center; color: #a5a3b5; }
+  #message strong { display: block; font-size: 32px; color: #5be38c; }
+</style>
+</head>
+<body>
+
+<h1>카드 짝 맞추기</h1>
+<div class="bar">
+  <span>시도 <b id="tries">0</b></span>
+  <span>시간 <b id="time">0</b>초</span>
+  <button id="restart" type="button">다시 시작</button>
+</div>
+<div class="board" id="board"></div>
+<p id="message" role="status"></p>
+
+<script>
+  const EMOJIS = ['🍎', '🍌', '🍇', '🍓', '🐶', '🐱', '🐰', '🐼'];
+  const PREVIEW_MS = 3000;
+  const HIDE_MS = 800;
+
+  const board = document.getElementById('board');
+  const triesEl = document.getElementById('tries');
+  const timeEl = document.getElementById('time');
+  const message = document.getElementById('message');
+
+  let first, locked, tries, pairs, startedAt;
+  let waitId, clockId;   // 미리보기·되덮기 대기, 시계
+
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+
+  function setOpen(card, open) {
+    card.classList.toggle('open', open);
+    card.setAttribute('aria-label', open ? card.dataset.emoji : '뒤집힌 카드');
+  }
+
+  function createCard(emoji) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.dataset.emoji = emoji;
+    card.innerHTML = `<span class="inner" aria-hidden="true">
+      <span class="face back">?</span><span class="face front">${emoji}</span></span>`;
+    card.addEventListener('click', () => flip(card));
+    return card;
+  }
+
+  function start() {
+    clearTimeout(waitId);
+    clearInterval(clockId);
+    first = null;
+    locked = true;
+    tries = 0;
+    pairs = 0;
+    startedAt = null;
+    triesEl.textContent = 0;
+    timeEl.textContent = 0;
+    message.textContent = '카드 위치를 기억하세요!';
+
+    const cards = shuffle([...EMOJIS, ...EMOJIS]).map(createCard);
+    board.replaceChildren(...cards);
+    cards.forEach(card => setOpen(card, true));
+
+    waitId = setTimeout(() => {
+      cards.forEach(card => setOpen(card, false));
+      message.textContent = '같은 그림을 찾아보세요.';
+      locked = false;
+    }, PREVIEW_MS);
+  }
+
+  function elapsed() {
+    return Math.floor((Date.now() - startedAt) / 1000);
+  }
+
+  function flip(card) {
+    // 잠긴 동안이나 이미 열린(맞춘) 카드는 무시
+    if (locked || card.classList.contains('open')) return;
+
+    if (startedAt === null) {
+      startedAt = Date.now();
+      clockId = setInterval(() => { timeEl.textContent = elapsed(); }, 200);
+    }
+    setOpen(card, true);
+
+    if (!first) {
+      first = card;
+      return;
+    }
+
+    triesEl.textContent = ++tries;
+    const other = first;
+    first = null;
+
+    if (other.dataset.emoji === card.dataset.emoji) {
+      other.classList.add('matched');
+      card.classList.add('matched');
+      if (++pairs === EMOJIS.length) finish();
+    } else {
+      locked = true;
+      waitId = setTimeout(() => {
+        setOpen(other, false);
+        setOpen(card, false);
+        locked = false;
+      }, HIDE_MS);
+    }
+  }
+
+  function finish() {
+    clearInterval(clockId);
+    timeEl.textContent = elapsed();
+    message.innerHTML = `<strong>Success!</strong>${tries}번 시도, ${elapsed()}초 만에 성공했어요.`;
+  }
+
+  document.getElementById('restart').addEventListener('click', start);
+  start();
+</script>
+</body>
+</html>

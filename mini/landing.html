@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumo — 생각보다 빠른 AI 메모 앱</title>
+<meta name="description" content="Lumo는 생각보다 빠른 AI 메모 앱입니다.">
+<style>
+  :root {
+    color-scheme: dark;
+    --accent: #6a5ae8;
+    --accent-dark: #5849d6;
+    --accent-soft: #1d1938;
+    --text: #f2f1f7;
+    --muted: #a5a3b5;
+    --bg: #0f0e15;
+    --surface: #181722;
+    --line: #2b2a39;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .container { width: min(1080px, 100% - 48px); margin: 0 auto; }
+
+  .hero {
+    text-align: center;
+    padding: 160px 0 144px;
+    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg) 100%);
+  }
+  h1 {
+    font-size: clamp(64px, 12vw, 128px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+  h1 span { color: var(--accent); }
+  .tagline {
+    margin-top: 28px;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+  }
+  .sub { margin-top: 16px; font-size: 18px; color: var(--muted); }
+
+  .button {
+    display: inline-block;
+    margin-top: 48px;
+    padding: 18px 40px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  h2 {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+  }
+  .features { padding: 128px 0; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 40px 32px;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    font-size: 28px;
+  }
+  h3 { margin: 28px 0 12px; font-size: 21px; letter-spacing: -0.02em; }
+  .card p { color: var(--muted); font-size: 16px; }
+  .card p span { display: block; }
+
+  .cta {
+    text-align: center;
+    padding: 128px 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--accent-soft) 100%);
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 96px 0 88px; }
+    .features, .cta { padding: 80px 0; }
+    .cards { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>Lumo<span>.</span></h1>
+    <p class="tagline">생각보다 빠른 AI 메모 앱</p>
+    <p class="sub">떠오른 순간 적기만 하세요. 정리와 검색은 AI가 맡습니다.</p>
+    <a class="button" id="start" href="#start">무료로 시작하기</a>
+  </div>
+</header>
+
+<main>
+  <section class="features">
+    <div class="container">
+      <h2>적는 일만 남겼습니다</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>즉시 캡처</h3>
+          <p><span>열자마자 바로 입력할 수 있어요.</span><span>제목도 폴더도 고르지 마세요.</span></p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✨</div>
+          <h3>AI 자동 정리</h3>
+          <p><span>흩어진 메모를 주제별로 묶고</span><span>긴 글은 핵심만 요약해 드려요.</span></p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔍</div>
+          <h3>말하듯 검색</h3>
+          <p><span>정확한 단어가 기억나지 않아도</span><span>평소 말투로 물으면 찾아줘요.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>다음 생각은 놓치지 마세요</h2>
+      <a class="button" href="#start">무료로 시작하기</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Lumo. All rights reserved.</footer>
+
+</body>
+</html>

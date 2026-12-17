@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 토큰 (원본: CLAUDE.md의 표). 이름의 "/"는 "-"로 쓴다.
+ *   color/primary → bg-primary, var(--color-primary)
+ *   surface/card  → bg-surface-card
+ *   text/muted    → text-text-muted
+ *   space/16      → p-16, gap-16
+ *   radius/md     → rounded-md
+ *   body/md-bold  → text-body-md-bold (글꼴 크기·굵기·행간·자간을 함께 적용)
+ * Tailwind 기본값은 지웠으므로 토큰에 없는 색·간격·모서리·글자 크기는 만들어지지 않는다.
+ */
+
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-noto-sans-kr), sans-serif;
+}
+
+@theme static {
+  /* 색 (Light) */
+  --color-*: initial;
+  --color-primary: #3182f6;
+  --color-surface-page: #f2f4f6;
+  --color-surface-card: #ffffff;
+  --color-text-primary: #191f28;
+  --color-text-secondary: #4e5968;
+  --color-text-muted: #8b95a1;
+  --color-text-on-primary: #ffffff;
+  --color-border-default: #e5e8eb;
+  --color-label-blue: #3182f6;
+  --color-label-blue-soft: #e8f3ff;
+  --color-label-green: #12a150;
+  --color-label-green-soft: #e3f8ec;
+  --color-label-orange: #f76808;
+  --color-label-orange-soft: #fff1e5;
+  --color-label-pink: #e5397a;
+  --color-label-pink-soft: #ffeaf1;
+
+  /* 간격 */
+  --spacing: initial;
+  --spacing-0: 0px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-34: 34px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+
+  /* 모서리 */
+  --radius-*: initial;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* 텍스트 스타일 */
+  --text-*: initial;
+  --font-weight-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+
+  --text-heading-xl: 28px;
+  --text-heading-xl--line-height: 38px;
+  --text-heading-xl--letter-spacing: -0.8px;
+  --text-heading-xl--font-weight: 700;
+
+  --text-heading-lg: 26px;
+  --text-heading-lg--line-height: 36px;
+  --text-heading-lg--letter-spacing: -0.8px;
+  --text-heading-lg--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.4px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 17px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.3px;
+  --text-title-md--font-weight: 700;
+
+  --text-label-md: 15px;
+  --text-label-md--line-height: 22px;
+  --text-label-md--letter-spacing: -0.2px;
+  --text-label-md--font-weight: 700;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 28px;
+  --text-body-md--letter-spacing: -0.2px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-md-bold: 16px;
+  --text-body-md-bold--line-height: 28px;
+  --text-body-md-bold--letter-spacing: -0.2px;
+  --text-body-md-bold--font-weight: 700;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: -0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-caption-md: 15px;
+  --text-caption-md--line-height: 22px;
+  --text-caption-md--letter-spacing: -0.2px;
+  --text-caption-md--font-weight: 500;
+
+  --text-caption-sm: 13px;
+  --text-caption-sm--line-height: 18px;
+  --text-caption-sm--letter-spacing: 0px;
+  --text-caption-sm--font-weight: 500;
+
+  --text-button-md: 17px;
+  --text-button-md--line-height: 24px;
+  --text-button-md--letter-spacing: -0.2px;
+  --text-button-md--font-weight: 700;
+}
+
+/* 색 (Dark): 기기 설정을 따른다 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #4d94ff;
+    --color-surface-page: #101014;
+    --color-surface-card: #1c1c22;
+    --color-text-primary: #f1f3f5;
+    --color-text-secondary: #b3bac2;
+    --color-text-muted: #6e7783;
+    --color-text-on-primary: #ffffff;
+    --color-border-default: #2a2a33;
+    --color-label-blue: #6aa6ff;
+    --color-label-blue-soft: #1d2a40;
+    --color-label-green: #3ccb7f;
+    --color-label-green-soft: #17302a;
+    --color-label-orange: #ff9446;
+    --color-label-orange-soft: #3a2817;
+    --color-label-pink: #ff6fa2;
+    --color-label-pink-soft: #3b1d2a;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-surface-page text-body-md text-text-primary;
+  }
+}
+
+/* 메모 본문. 상세와 쓰기 화면이 같은 서식을 쓴다. */
+@layer components {
+  .memo-body {
+    @apply text-text-secondary;
+
+    & > * + * { margin-top: var(--spacing-12); }
+    & > h3 + *,
+    & > p + ul { margin-top: var(--spacing-8); }
+    & h2 { @apply text-title-lg text-text-primary; }
+    & h3 { @apply text-title-md text-text-primary; }
+    & ul { @apply flex flex-col gap-4; }
+    & li { @apply flex gap-8; }
+    & li::before { content: "•"; }
+    & strong { @apply text-body-md-bold; }
+    /* 제목 안의 글자는 제목 크기를 그대로 따른다. */
+    & :is(h2, h3) strong { font: inherit; letter-spacing: inherit; }
+  }
+}
